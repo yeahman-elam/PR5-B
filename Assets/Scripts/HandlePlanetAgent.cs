@@ -46,7 +46,11 @@ public class HandlePlanetAgent : Agent
     public override void OnActionReceived(ActionBuffers actions)
     {
         if (!gameplay.isCpu && !gameplay.DoAgent && Round.instance != null) { print($"isNotCpu {gameplay.slot}"); return; }
-        if (!Round.instance.gamePlaying) { return; }
+        if (Round.instance != null) 
+        {
+            if (!Round.instance.gamePlaying) { return; }
+        }
+        
 
         float moveX = actions.ContinuousActions[0];
         float moveZ = actions.ContinuousActions[1];
@@ -56,7 +60,7 @@ public class HandlePlanetAgent : Agent
         if (MaxStep > 0) AddReward(-1f / MaxStep);
 
         if (gameplay.charge >= 1) { floor.material.color = winColour; AddReward(.75f); End(); EndEpisode(); floor.material.color = winColour; gameplay.charge = 0; }
-        if (gameplay.charge > 0) { AddReward(Time.deltaTime); hasCharged = true; hits += 1; }
+        if (gameplay.charge > 0) { AddReward(Time.deltaTime/2); hasCharged = true; hits += 1; }
         if (agentAddBonus != 0)
         {
             AddReward(agentAddBonus);

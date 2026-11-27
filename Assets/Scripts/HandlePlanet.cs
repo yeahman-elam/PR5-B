@@ -73,7 +73,7 @@ public class HandlePlanet : MonoBehaviour
             myMatRef.color = myCol;
             charge = 0;
 
-            Round.UpdatePoints(slot - 1, 1);
+            if (Round.instance != null){Round.UpdatePoints(slot - 1, 1); }
             shake = 0.25f;
         }
 
